@@ -1,0 +1,8 @@
+<article class="{% if p.kind == 'story' %}story{% endif %}">
+<a href="{% url 'profile' p.author.pk %}"><b>{{ p.author.username }}</b></a> <small>{{ p.created|timesince }} ago</small>
+<p>{{ p.text|linebreaksbr }}</p>
+{% if p.media %}{% if p.is_video %}<video src="{{ p.media.url }}" controls playsinline></video>{% else %}<img src="{{ p.media.url }}" alt="Photo from {{ p.author.username }}">{% endif %}{% endif %}
+<form method="post" action="{% url 'like' p.pk %}">{% csrf_token %}<input type="hidden" name="from" value="{{ request.path }}"><button>Like ({{ p.likes.count }})</button></form>
+{% for c in p.comments.all %}<div><b>{{ c.author.username }}</b> {{ c.text }}</div>{% endfor %}
+<form method="post" action="{% url 'comment' p.pk %}">{% csrf_token %}<input type="hidden" name="from" value="{{ request.path }}"><input name="text" placeholder="Write a comment" required> <button>Comment</button></form>
+</article>

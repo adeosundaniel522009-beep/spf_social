@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+{% for r in waiting %}<form class="box" method="post" action="{% url 'friend' r.sender.pk %}">{% csrf_token %}{{ r.sender.username }} wants to be friends <button>Accept</button></form>{% endfor %}
+{% for p in people %}<div class="box"><a href="{% url 'profile' p.pk %}">{{ p.username }}</a></div>{% empty %}<p>No other members yet.</p>{% endfor %}
+{% endblock %}

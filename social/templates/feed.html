@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+{% if form %}<div class="box"><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button>Share</button></form></div>{% endif %}
+{% for p in stories %}{% include "post.html" %}{% endfor %}
+{% for p in posts %}{% include "post.html" %}{% empty %}<p>Nothing here yet. Share something or add friends.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<div class="box">
+{% if info.photo %}<img src="{{ info.photo.url }}" width="120" alt="Profile photo">{% endif %}
+<h2>{{ person.username }}</h2><p>{{ info.bio }}</p>
+{% if person == user %}<a href="{% url 'edit_profile' %}">Edit profile</a>
+{% elif is_friend %}<a href="{% url 'chat' person.pk %}">Send a message</a>
+{% else %}<form method="post" action="{% url 'friend' person.pk %}">{% csrf_token %}<button>Add friend</button></form>{% endif %}
+</div>{% for p in posts %}{% include "post.html" %}{% endfor %}{% endblock %}

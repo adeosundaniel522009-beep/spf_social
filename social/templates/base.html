@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Success People Family</title><style>
+body{margin:0;background:#eef3f0;color:#17221f;font:16px/1.5 system-ui,sans-serif}
+header{background:#14453d;color:#fff;padding:12px 16px}header b{font:700 1.3rem Georgia,serif;color:#f2bd3c}
+nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center}nav a{color:#fff}
+main{max-width:600px;margin:auto;padding:16px}
+article,.box{background:#fff;border-radius:10px;padding:14px;margin-bottom:14px}
+.story{border:3px solid #e0a526}img,video{max-width:100%;border-radius:8px}
+input,textarea,select{max-width:100%;font:inherit;padding:6px;margin:4px 0}
+button{background:#14453d;color:#fff;border:0;border-radius:6px;padding:7px 14px;font:inherit}
+</style></head><body><header><nav><b>Success People Family</b>
+{% if user.is_authenticated %}<a href="{% url 'feed' %}">Home</a><a href="{% url 'reels' %}">Reels</a><a href="{% url 'people' %}">Friends</a><a href="{% url 'profile' user.pk %}">Profile</a>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Log out</button></form>
+{% else %}<a href="{% url 'login' %}">Log in</a><a href="{% url 'register' %}">Sign up</a>{% endif %}
+</nav></header><main>{% for m in messages %}<p class="box">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</main></body></html>

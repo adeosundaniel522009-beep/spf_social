@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h2>{{ other.username }}</h2>
+{% for m in thread %}<div class="box"><b>{{ m.sender.username }}</b>: {{ m.text }}</div>{% endfor %}
+<form method="post">{% csrf_token %}<input name="text" required placeholder="Message"> <button>Send</button></form>{% endblock %}
